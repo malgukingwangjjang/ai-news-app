@@ -1,0 +1,24 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## Planned architecture
+
+`PRD.md` (Korean) is the source of truth for requirements. It describes a single-user app run on the local PC, with a Korean UI:
+
+- A button click (not a schedule) fetches the RSS feeds listed in `PRD.md`.
+- Claude translates, summarizes and categorizes the articles by way of `claude -p` (Team plan), not an API key.
+- Neon + Drizzle store `articles` and `categories`; Clerk handles login, restricted to the owner's account.
+- Saving an article to Notion goes through a self-run Notion MCP server with an integration token.
+
+Constraints from the PRD:
+
+- Nothing may require additional payment.
+
+Section 6 of the PRD lists open questions (Notion MCP server maintenance, target Notion database, Team plan terms). Check it before building on those assumptions.
+
+## Framework configuration
+
+- `next.config.ts` enables `cacheComponents` and `partialPrefetching`, which change how data fetching, caching and rendering work. Read the matching guides in `node_modules/next/dist/docs/` before adding dynamic data or auth.

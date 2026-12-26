@@ -1,6 +1,6 @@
 import { ArticleImage } from "./article-image";
 import type { ArticleItem } from "./queries";
-import { secondaryButtonClass } from "./styles";
+import { SaveButton } from "./save-button";
 import { Summary } from "./summary";
 
 // 2026.12.26 형식 (한국 시간 기준)
@@ -49,18 +49,10 @@ export function ArticleCard({ article }: { article: ArticleItem }) {
           ) : (
             <span />
           )}
-          {article.notionPageId ? (
-            <span className="text-sm text-emerald-700">✓ 저장됨</span>
-          ) : (
-            <button
-              type="button"
-              disabled
-              title="아직 준비 중인 기능입니다"
-              className={secondaryButtonClass}
-            >
-              Notion 저장
-            </button>
-          )}
+          <SaveButton
+            articleId={article.id}
+            saved={article.notionPageId !== null}
+          />
         </div>
       </div>
     </article>

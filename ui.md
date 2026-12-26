@@ -98,7 +98,7 @@ disabled:cursor-not-allowed disabled:opacity-50
 | 종류 | 추가 클래스 | 사용처 |
 |---|---|---|
 | 주 버튼 | `bg-blue-600 text-white hover:bg-blue-700` | 뉴스 가져오기 |
-| 보조 버튼 | `border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100` | Notion 저장, 취소 |
+| 보조 버튼 | `border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100` | 뉴스 저장, 취소 |
 | 위험 버튼 | `bg-red-50 text-red-700 hover:bg-red-100` | 카테고리 삭제 |
 
 ### 5.2 카테고리 바
@@ -135,7 +135,7 @@ disabled:cursor-not-allowed disabled:opacity-50
 │                            │
 │ TechCrunch AI · 2026.12.26 │  출처 · 발행일
 │ ────────────────────────── │
-│ 원문 보기 ↗   [Notion 저장] │
+│ 원문 보기 ↗     [뉴스 저장] │
 └────────────────────────────┘
 ```
 
@@ -155,13 +155,13 @@ disabled:cursor-not-allowed disabled:opacity-50
 - 발행일은 `2026.12.26` 형식으로 쓰고, 없으면 생략한다.
 - 카드는 최신 발행일 순으로 놓는다.
 
-Notion 저장 버튼 상태:
+뉴스 저장(Notion) 버튼 상태:
 
 | 상태 | 표시 |
 |---|---|
-| 저장 전 | 보조 버튼 `Notion 저장` |
+| 저장 전 | 보조 버튼 `뉴스 저장` |
 | 저장 중 | 비활성화, `저장 중…` |
-| 저장 완료 | 버튼 대신 `✓ 저장됨` (`text-sm text-emerald-700`) |
+| 저장 완료 | 비활성화한 `✓ 저장됨` 버튼 (`border-emerald-200 bg-emerald-50 text-emerald-700`, 흐리게 하지 않는다) |
 | 실패 | `다시 시도` 버튼과 오류 문구 |
 
 ### 5.4 페이지 나누기

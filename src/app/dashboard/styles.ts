@@ -9,3 +9,5 @@ const buttonClass =
 export const primaryButtonClass = `${buttonClass} bg-blue-600 text-white hover:bg-blue-700`;
 
 export const secondaryButtonClass = `${buttonClass} border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100`;
+
+export const dangerButtonClass = `${buttonClass} bg-red-50 text-red-700 hover:bg-red-100`;

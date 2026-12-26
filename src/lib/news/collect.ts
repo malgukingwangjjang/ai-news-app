@@ -65,7 +65,7 @@ export async function collectNews() {
         author: item.author,
         imageUrl: item.imageUrl,
         publishedAt: item.publishedAt,
-        // 번역·요약 기능이 생기기 전까지는 원문을 그대로 넣습니다.
+        // 번역 전에는 원문을 넣습니다. process.ts가 번역 결과로 바꿉니다.
         titleKo: item.title,
         summaryKo: item.summary,
       })),

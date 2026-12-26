@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `PRD.md` (Korean) is the source of truth for requirements. It describes a single-user app run on the local PC, with a Korean UI:
 
 - A button click (not a schedule) fetches the RSS feeds listed in `PRD.md`.
-- Claude translates, summarizes and categorizes the articles by way of `claude -p` (Team plan), not an API key.
+- The Gemini API (`GOOGLE_GEMINI_API_KEY`, free tier) translates, summarizes and categorizes the articles. All AI calls live in `src/lib/ai/gemini.ts`. `GEMINI_MODEL` overrides the model.
 - Neon + Drizzle store `articles` and `categories`; Clerk handles login, restricted to the owner's account.
 - Saving an article to Notion goes through a self-run Notion MCP server with an integration token.
 
@@ -17,7 +17,7 @@ Constraints from the PRD:
 
 - Nothing may require additional payment.
 
-Section 6 of the PRD lists open questions (Notion MCP server maintenance, target Notion database, Team plan terms). Check it before building on those assumptions.
+Section 6 of the PRD lists open questions (Notion MCP server maintenance, target Notion database). Check it before building on those assumptions.
 
 ## UI guide
 

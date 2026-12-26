@@ -7,7 +7,11 @@ import { articles, categories } from "@/db/schema";
 
 export function getCategories() {
   return db
-    .select({ id: categories.id, name: categories.name })
+    .select({
+      id: categories.id,
+      name: categories.name,
+      isFallback: categories.isFallback,
+    })
     .from(categories)
     // '기타'는 항상 마지막에 둡니다.
     .orderBy(asc(categories.isFallback), asc(categories.id));

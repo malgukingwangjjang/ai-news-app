@@ -1,16 +1,43 @@
 import { containerClass, gridClass } from "./styles";
 
+const barClass = "rounded bg-zinc-200";
+
 export function DashboardSkeleton() {
   return (
-    <div className={`${containerClass} py-6`}>
+    <main className={`${containerClass} py-6`}>
       <p className="sr-only" role="status">
         불러오는 중…
       </p>
-      <div className={gridClass} aria-hidden="true">
-        {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="h-64 animate-pulse rounded-xl bg-zinc-200" />
-        ))}
+      <div className="animate-pulse space-y-6" aria-hidden="true">
+        {/* 카테고리 바 */}
+        <div className="flex flex-wrap gap-2">
+          {["w-16", "w-24", "w-24", "w-24", "w-16"].map((width, i) => (
+            <div
+              key={i}
+              className={`h-11 rounded-full bg-zinc-200 sm:h-8 ${width}`}
+            />
+          ))}
+        </div>
+        {/* 뉴스 카드 */}
+        <div className={gridClass}>
+          {Array.from({ length: 6 }, (_, i) => (
+            <div
+              key={i}
+              className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5"
+            >
+              <div className={`h-5 w-20 ${barClass}`} />
+              <div className={`h-6 w-3/4 ${barClass}`} />
+              <div className="space-y-3 py-1">
+                <div className={`h-4 ${barClass}`} />
+                <div className={`h-4 ${barClass}`} />
+                <div className={`h-4 w-2/3 ${barClass}`} />
+              </div>
+              <div className={`h-3 w-1/2 ${barClass}`} />
+              <div className={`h-11 w-full sm:h-9 ${barClass}`} />
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

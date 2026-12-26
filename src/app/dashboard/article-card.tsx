@@ -1,5 +1,6 @@
 import type { ArticleItem } from "./queries";
 import { secondaryButtonClass } from "./styles";
+import { Summary } from "./summary";
 
 // 2026.12.26 형식 (한국 시간 기준)
 const dateFormat = new Intl.DateTimeFormat("en-CA", {
@@ -25,9 +26,7 @@ export function ArticleCard({ article }: { article: ArticleItem }) {
       <h2 className="text-lg font-semibold leading-snug break-keep wrap-anywhere">
         {article.titleKo}
       </h2>
-      <p className="line-clamp-5 text-[15px] leading-7 text-zinc-700 break-keep wrap-anywhere">
-        {article.summaryKo}
-      </p>
+      <Summary text={article.summaryKo} />
       <p className="mt-auto text-xs text-zinc-500">
         {article.source}
         {article.publishedAt && ` · ${formatDate(article.publishedAt)}`}
@@ -38,7 +37,7 @@ export function ArticleCard({ article }: { article: ArticleItem }) {
             href={article.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-blue-700 hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-blue-700 hover:underline sm:min-h-0"
           >
             원문 보기 ↗
           </a>

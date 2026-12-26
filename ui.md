@@ -33,7 +33,7 @@
 | 페이지 배경 (`body`) | `min-h-screen bg-zinc-50 text-zinc-900 antialiased` |
 | 콘텐츠 폭 (헤더 안쪽, 본문 공통) | `mx-auto w-full max-w-6xl px-4 sm:px-6` |
 | 헤더 | `sticky top-0 z-10 border-b border-zinc-200 bg-white` |
-| 헤더 안쪽 | `flex h-16 items-center justify-between gap-4` |
+| 헤더 안쪽 | `flex h-16 items-center justify-between gap-2 sm:gap-4` |
 | 본문 (`main`) | `py-6 space-y-6` |
 | 카드 목록 | `grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3` |
 
@@ -74,7 +74,7 @@ Pretendard는 PC에 설치되어 있을 때만 적용되고, 없으면 다음 �
 
 | 용도 | 클래스 |
 |---|---|
-| 앱 이름 | `text-xl font-bold tracking-tight` |
+| 앱 이름 | `whitespace-nowrap text-lg font-bold tracking-tight sm:text-xl` |
 | 카드 제목 | `text-lg font-semibold leading-snug break-keep` |
 | 요약 | `text-[15px] leading-7 text-zinc-700 break-keep` |
 | 버튼·카테고리 | `text-sm font-medium` |
@@ -89,7 +89,7 @@ Pretendard는 PC에 설치되어 있을 때만 적용되고, 없으면 다음 �
 공통:
 
 ```
-inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium
+inline-flex min-h-11 sm:min-h-0 items-center justify-center gap-1.5 rounded-lg px-3 sm:px-4 py-2 text-sm font-medium
 cursor-pointer transition-colors
 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600
 disabled:cursor-not-allowed disabled:opacity-50
@@ -106,7 +106,7 @@ disabled:cursor-not-allowed disabled:opacity-50
 뉴스 카드 목록 **바로 위**에 가로로 놓고, 순서는 `전체` → 각 카테고리 → `+ 카테고리 추가`이다. **추가 버튼은 항상 목록의 맨 끝**에 둔다.
 
 - 컨테이너: `flex flex-wrap items-center gap-2`
-- 카테고리 공통: `rounded-full border px-3.5 py-1.5 text-sm font-medium cursor-pointer transition-colors`
+- 카테고리 공통: `min-h-11 sm:min-h-0 rounded-full border px-3.5 py-1.5 text-sm font-medium cursor-pointer transition-colors`
 - 선택 안 됨: `border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100`
 - 선택됨: `border-zinc-900 bg-zinc-900 text-white`, `aria-pressed="true"`
 - 추가 버튼: `border-dashed border-zinc-400 text-zinc-600 hover:border-zinc-900 hover:text-zinc-900`
@@ -144,10 +144,10 @@ disabled:cursor-not-allowed disabled:opacity-50
 | 카드 (`article`) | `flex h-full flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md` |
 | 카테고리 배지 | `self-start rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700` |
 | 제목 (`h2`) | 4장의 카드 제목 |
-| 요약 | 4장의 요약 + `line-clamp-5` |
+| 요약 | 4장의 요약 + `line-clamp-5`. 5줄을 넘으면 `더 보기` / `접기` 버튼 |
 | 메타 | `mt-auto text-xs text-zinc-500` |
 | 하단 | `flex items-center justify-between border-t border-zinc-100 pt-3` |
-| 원문 링크 | `text-sm font-medium text-blue-700 hover:underline` |
+| 원문 링크 | `inline-flex min-h-11 sm:min-h-0 items-center text-sm font-medium text-blue-700 hover:underline` |
 
 - 원문 링크는 새 탭에서 연다: `target="_blank" rel="noopener noreferrer"`
 - 발행일은 `2026.12.26` 형식으로 쓰고, 없으면 생략한다.
@@ -166,19 +166,20 @@ Notion 저장 버튼 상태:
 
 | 상태 | 표시 |
 |---|---|
-| 목록 불러오는 중 | 카드 모양 스켈레톤 6개 (`animate-pulse rounded-xl bg-zinc-200 h-64`) |
+| 목록 불러오는 중 | 헤더는 바로 표시. 카테고리 바와 카드 6개 모양의 스켈레톤 (`animate-pulse`) |
 | 뉴스 가져오는 중 | 버튼 비활성화, `가져오는 중…`. 기존 카드는 그대로 둔다 |
 | 가져오기 완료 | `새 뉴스 N건을 가져왔습니다.` 새 뉴스가 없으면 `새 뉴스가 없습니다.` |
-| 뉴스 없음 | `아직 뉴스가 없습니다. '뉴스 가져오기'를 눌러 보세요.` |
-| 선택한 카테고리에 뉴스 없음 | `이 카테고리에는 뉴스가 없습니다.` |
+| 뉴스 없음 | `아직 뉴스가 없습니다.`와 `'뉴스 가져오기'를 눌러 보세요.` (기능 구현 전에는 `뉴스 가져오기 기능은 준비 중입니다.`) |
+| 선택한 카테고리에 뉴스 없음 | `이 카테고리에는 뉴스가 없습니다.`와 `전체 보기` 버튼 |
 | 오류 | 목록 위에 `rounded-lg bg-red-50 p-4 text-sm text-red-700`, 다시 시도 버튼 포함 |
 
-- 빈 상태 문구는 `py-16 text-center text-zinc-500`로 가운데 정렬한다.
+- 빈 상태는 `rounded-xl border border-dashed border-zinc-300 bg-white px-4 py-16 text-center` 상자에 가운데 정렬한다.
 - 완료 문구와 오류는 `role="status"` 또는 `role="alert"`로 알린다.
 
 ## 7. 접근성
 
 - 클릭하는 요소는 `button`이나 `a`를 쓴다.
+- 모바일에서 누르는 영역의 높이는 44px(`min-h-11`) 이상으로 한다.
 - 키보드 포커스 표시를 없애지 않는다.
 - 색만으로 상태를 구분하지 않고 문구나 기호를 함께 쓴다.
 - 아이콘만 있는 버튼에는 `aria-label`을 붙인다.

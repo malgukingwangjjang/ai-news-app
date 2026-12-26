@@ -4,10 +4,10 @@ import { useState } from "react";
 
 import { ArticleCard } from "./article-card";
 import type { ArticleItem, CategoryItem } from "./queries";
-import { gridClass } from "./styles";
+import { gridClass, secondaryButtonClass } from "./styles";
 
 const chipClass =
-  "rounded-full border px-3.5 py-1.5 text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50";
+  "min-h-11 sm:min-h-0 rounded-full border px-3.5 py-1.5 text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50";
 
 export function ArticleBoard({
   articles,
@@ -56,11 +56,27 @@ export function ArticleBoard({
       </div>
 
       {visible.length === 0 ? (
-        <p className="py-16 text-center text-zinc-500">
-          {articles.length === 0
-            ? "아직 뉴스가 없습니다. '뉴스 가져오기'를 눌러 보세요."
-            : "이 카테고리에는 뉴스가 없습니다."}
-        </p>
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-zinc-300 bg-white px-4 py-16 text-center break-keep">
+          {articles.length === 0 ? (
+            <>
+              <p className="font-semibold text-zinc-900">아직 뉴스가 없습니다.</p>
+              <p className="text-sm text-zinc-500">
+                뉴스 가져오기 기능은 준비 중입니다.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="text-zinc-500">이 카테고리에는 뉴스가 없습니다.</p>
+              <button
+                type="button"
+                onClick={() => setSelectedId(null)}
+                className={secondaryButtonClass}
+              >
+                전체 보기
+              </button>
+            </>
+          )}
+        </div>
       ) : (
         <ul className={gridClass}>
           {visible.map((article) => (

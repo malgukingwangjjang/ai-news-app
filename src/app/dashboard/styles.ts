@@ -1,0 +1,11 @@
+// ui.md의 공통 클래스
+export const containerClass = "mx-auto w-full max-w-6xl px-4 sm:px-6";
+
+export const gridClass = "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3";
+
+const buttonClass =
+  "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50";
+
+export const primaryButtonClass = `${buttonClass} bg-blue-600 text-white hover:bg-blue-700`;
+
+export const secondaryButtonClass = `${buttonClass} border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100`;

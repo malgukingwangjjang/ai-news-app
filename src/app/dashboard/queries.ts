@@ -18,6 +18,7 @@ export function getArticles() {
     .select({
       id: articles.id,
       url: articles.url,
+      imageUrl: articles.imageUrl,
       source: articles.source,
       titleKo: articles.titleKo,
       summaryKo: articles.summaryKo,
@@ -27,7 +28,7 @@ export function getArticles() {
       notionPageId: articles.notionPageId,
     })
     .from(articles)
-    .innerJoin(categories, eq(articles.categoryId, categories.id))
+    .leftJoin(categories, eq(articles.categoryId, categories.id))
     // 최신 발행일 순. 발행일이 없는 기사는 뒤에 둡니다.
     .orderBy(
       sql`${articles.publishedAt} desc nulls last`,

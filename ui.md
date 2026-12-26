@@ -141,7 +141,9 @@ disabled:cursor-not-allowed disabled:opacity-50
 
 | 요소 | 클래스 |
 |---|---|
-| 카드 (`article`) | `flex h-full flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md` |
+| 카드 (`article`) | `flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs transition-shadow hover:shadow-md` |
+| 대표 이미지 (맨 위) | `aspect-video w-full bg-zinc-100` 안에 `object-cover`. 없으면 `이미지 없음` |
+| 이미지 아래 내용 | `flex flex-1 flex-col gap-3 p-5` |
 | 카테고리 배지 | `self-start rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700` |
 | 제목 (`h2`) | 4장의 카드 제목 |
 | 요약 | 4장의 요약 + `line-clamp-5`. 5줄을 넘으면 `더 보기` / `접기` 버튼 |
@@ -161,6 +163,14 @@ Notion 저장 버튼 상태:
 | 저장 중 | 비활성화, `저장 중…` |
 | 저장 완료 | 버튼 대신 `✓ 저장됨` (`text-sm text-emerald-700`) |
 | 실패 | `다시 시도` 버튼과 오류 문구 |
+
+### 5.4 페이지 나누기
+
+- 카드 목록은 한 페이지에 9개씩 보여주고, 목록 아래 가운데에 `처음` · `이전` · 페이지 번호 · `다음` · `끝`을 둔다.
+- 번호는 첫 페이지, 마지막 페이지, 현재 페이지와 앞뒤 2페이지를 보여주고, 이어지지 않는 곳에는 `...`을 넣는다.
+- `처음`·`이전`은 1페이지에서, `다음`·`끝`은 마지막 페이지에서 비활성화한다.
+- 현재 페이지는 선택된 카테고리와 같은 색(`bg-zinc-900 text-white`)과 `aria-current="page"`로 표시한다.
+- 페이지가 하나면 숨긴다. 카테고리를 바꾸면 1페이지로 돌아가고, 페이지를 옮기면 맨 위로 스크롤한다.
 
 ## 6. 화면 상태
 

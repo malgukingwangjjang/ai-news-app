@@ -19,6 +19,10 @@ Constraints from the PRD:
 
 Section 6 of the PRD lists open questions (Notion MCP server maintenance, target Notion database, Team plan terms). Check it before building on those assumptions.
 
+## UI guide
+
+`ui.md` (Korean) defines the layout, colors, typography, components and screen states. Read it before building or changing any UI, and follow its Tailwind classes.
+
 ## Framework configuration
 
 - `next.config.ts` enables `cacheComponents` and `partialPrefetching`, which change how data fetching, caching and rendering work. Read the matching guides in `node_modules/next/dist/docs/` before adding dynamic data or auth.

@@ -23,6 +23,10 @@ Section 6 of the PRD lists open questions (Notion MCP server maintenance, target
 
 `ui.md` (Korean) defines the layout, colors, typography, components and screen states. Read it before building or changing any UI, and follow its Tailwind classes.
 
+## Feature workflow
+
+`/news-workflow [branch-name]` (`.claude/commands/news-workflow.md`) is the command for developing a new feature: it creates a branch from `main`, and after the user types `완료` or `done`, commits with their confirmation, merges into `main` and summarizes the work. It does not push.
+
 ## Framework configuration
 
 - `next.config.ts` enables `cacheComponents` and `partialPrefetching`, which change how data fetching, caching and rendering work. Read the matching guides in `node_modules/next/dist/docs/` before adding dynamic data or auth.

@@ -159,6 +159,7 @@ disabled:cursor-not-allowed disabled:opacity-50
 | 하단 | `flex items-center justify-between border-t border-zinc-100 pt-3` |
 | 원문 링크 | `inline-flex min-h-11 sm:min-h-0 items-center text-sm font-medium text-blue-700 hover:underline` |
 
+- 카드 오른쪽 위에 `✕` 삭제 버튼을 둔다. 누르면 확인 없이 DB에서 지우고 목록에서 없앤다. 실패하면 버튼 아래에 오류 문구를 보여준다.
 - 원문 링크는 새 탭에서 연다: `target="_blank" rel="noopener noreferrer"`
 - 발행일은 `2026.12.26` 형식으로 쓰고, 없으면 생략한다.
 - 카드는 최신 발행일 순으로 놓는다.

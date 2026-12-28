@@ -1,4 +1,5 @@
 import { ArticleImage } from "./article-image";
+import { DeleteButton } from "./delete-button";
 import type { ArticleItem } from "./queries";
 import { SaveButton } from "./save-button";
 import { Summary } from "./summary";
@@ -20,8 +21,10 @@ export function ArticleCard({ article }: { article: ArticleItem }) {
   const isWebUrl = /^https?:\/\//i.test(article.url);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs transition-shadow hover:shadow-md">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs transition-shadow hover:shadow-md">
       <ArticleImage src={article.imageUrl} />
+      {/* 이미지 위에 겹치도록 이미지 뒤에 둡니다. */}
+      <DeleteButton articleId={article.id} title={article.titleKo} />
       <div className="flex flex-1 flex-col gap-3 p-5">
         {article.categoryName && (
           <span className="self-start rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700">

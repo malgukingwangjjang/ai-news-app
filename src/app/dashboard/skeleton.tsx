@@ -9,6 +9,8 @@ export function DashboardSkeleton() {
         불러오는 중…
       </p>
       <div className="animate-pulse space-y-6" aria-hidden="true">
+        {/* 검색창 */}
+        <div className="h-11 rounded-lg bg-zinc-200 sm:h-9" />
         {/* 카테고리 바 */}
         <div className="flex flex-wrap gap-2">
           {["w-16", "w-24", "w-24", "w-24", "w-16"].map((width, i) => (

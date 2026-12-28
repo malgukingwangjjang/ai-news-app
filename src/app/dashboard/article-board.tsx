@@ -6,6 +6,7 @@ import { ArticleCard } from "./article-card";
 import { CategoryBar } from "./category-bar";
 import { Pagination } from "./pagination";
 import type { ArticleItem, CategoryItem } from "./queries";
+import { SearchBar } from "./search-bar";
 import { gridClass, secondaryButtonClass } from "./styles";
 
 const PAGE_SIZE = 9;
@@ -22,10 +23,23 @@ export function ArticleBoard({
 
   const [page, setPage] = useState(1);
 
-  const visible =
+  // 검색을 실행한 검색어. 빈 문자열이면 검색하지 않은 상태입니다.
+  const [query, setQuery] = useState("");
+
+  const inCategory =
     selectedId === null
       ? articles
       : articles.filter((article) => article.categoryId === selectedId);
+
+  // 선택한 카테고리 안에서 한국어 제목과 요약을 대소문자 구분 없이 검색합니다.
+  const keyword = query.toLowerCase();
+  const visible = keyword
+    ? inCategory.filter((article) =>
+        [article.titleKo, article.summaryKo].some((text) =>
+          text?.toLowerCase().includes(keyword),
+        ),
+      )
+    : inCategory;
 
   // 기사 수가 줄어도 없는 페이지를 가리키지 않게 합니다.
   const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
@@ -41,6 +55,11 @@ export function ArticleBoard({
     setPage(1);
   }
 
+  function search(next: string) {
+    setQuery(next);
+    setPage(1);
+  }
+
   function changePage(next: number) {
     setPage(next);
     window.scrollTo({ top: 0 });
@@ -48,6 +67,8 @@ export function ArticleBoard({
 
   return (
     <>
+      <SearchBar query={query} onSearch={search} />
+
       <CategoryBar
         categories={categories}
         selectedId={selectedId}
@@ -63,6 +84,10 @@ export function ArticleBoard({
                 &apos;뉴스 가져오기&apos;를 눌러 보세요.
               </p>
             </>
+          ) : query ? (
+            <p role="status" className="text-zinc-500 wrap-anywhere">
+              &apos;{query}&apos; 검색 결과가 없습니다.
+            </p>
           ) : (
             <>
               <p className="text-zinc-500">이 카테고리에는 뉴스가 없습니다.</p>

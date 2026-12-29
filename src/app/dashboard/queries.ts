@@ -1,6 +1,6 @@
 import "server-only";
 
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { asc, count, desc, eq, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import { articles, categories } from "@/db/schema";
@@ -17,6 +17,16 @@ export function getCategories() {
       // '기타'는 항상 마지막에 둡니다.
       .orderBy(asc(categories.isFallback), asc(categories.id))
   );
+}
+
+export async function getArticleCount() {
+  try {
+    const [row] = await db.select({ total: count() }).from(articles);
+    return row.total;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
 }
 
 export function getArticles() {

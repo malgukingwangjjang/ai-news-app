@@ -3,7 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 
 import { SignInGate } from "../sign-in-gate";
 import { ArticleBoard } from "./article-board";
-import { getArticles, getCategories } from "./queries";
+import { getArticleCount, getArticles, getCategories } from "./queries";
 import { DashboardSkeleton } from "./skeleton";
 import { containerClass } from "./styles";
 
@@ -28,13 +28,17 @@ async function Dashboard() {
     );
   }
 
-  const [articles, categories] = await Promise.all([
+  const [articles, categories, articleCount] = await Promise.all([
     getArticles(),
     getCategories(),
+    getArticleCount(),
   ]);
 
   return (
     <main className={`${containerClass} space-y-6 py-6`}>
+      <p className="w-fit rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-700">
+        총 {articleCount.toLocaleString("ko-KR")}개의 뉴스
+      </p>
       <ArticleBoard articles={articles} categories={categories} />
     </main>
   );

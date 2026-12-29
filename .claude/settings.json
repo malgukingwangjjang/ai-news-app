@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -j '.tool_input.file_path // empty') || exit 1; case \"$f\" in *.js|*.jsx|*.ts|*.tsx) cd \"$CLAUDE_PROJECT_DIR\" && npx --no-install prettier --write \"$f\" ;; esac",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

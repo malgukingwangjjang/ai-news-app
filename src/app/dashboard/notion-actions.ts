@@ -19,7 +19,9 @@ function errorMessage(error: unknown) {
   return "Notion에 저장하지 못했습니다.";
 }
 
-export async function saveNewsAction(articleId: number): Promise<SaveNewsState> {
+export async function saveNewsAction(
+  articleId: number,
+): Promise<SaveNewsState> {
   const { userId } = await auth();
   if (!userId) return { saved: false, error: "로그인이 필요합니다." };
 

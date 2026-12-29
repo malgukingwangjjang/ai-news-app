@@ -44,7 +44,9 @@ export const articles = pgTable(
     summaryKo: text("summary_ko").notNull(),
     // null이면 아직 분류하지 않은 기사입니다.
     // 카테고리를 삭제하기 전에 기사를 '기타'로 옮겨야 합니다.
-    categoryId: integer("category_id").references(() => categories.id, { onDelete: "restrict" }),
+    categoryId: integer("category_id").references(() => categories.id, {
+      onDelete: "restrict",
+    }),
     // null이면 Notion에 저장하지 않은 기사입니다.
     notionPageId: text("notion_page_id"),
     createdAt: timestamp("created_at", { withTimezone: true })

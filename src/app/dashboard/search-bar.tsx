@@ -34,7 +34,10 @@ export function SearchBar({
         onChange={(event) => setValue(event.target.value)}
         className="min-h-11 min-w-0 flex-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:min-h-0"
       />
-      <button type="submit" className={`${primaryButtonClass} whitespace-nowrap`}>
+      <button
+        type="submit"
+        className={`${primaryButtonClass} whitespace-nowrap`}
+      >
         검색
       </button>
       {query && (

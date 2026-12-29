@@ -10,7 +10,9 @@ import {
 import { containerClass } from "./styles";
 
 // 헤더를 레이아웃에 두어 로딩 중이나 오류가 났을 때도 보이게 합니다.
-export default function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
+export default function DashboardLayout({
+  children,
+}: LayoutProps<"/dashboard">) {
   return (
     <FetchNewsProvider>
       <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white">

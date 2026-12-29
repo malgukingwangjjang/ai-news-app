@@ -79,7 +79,9 @@ export function ArticleBoard({
         <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-zinc-300 bg-white px-4 py-16 text-center break-keep">
           {articles.length === 0 ? (
             <>
-              <p className="font-semibold text-zinc-900">아직 뉴스가 없습니다.</p>
+              <p className="font-semibold text-zinc-900">
+                아직 뉴스가 없습니다.
+              </p>
               <p className="text-sm text-zinc-500">
                 &apos;뉴스 가져오기&apos;를 눌러 보세요.
               </p>

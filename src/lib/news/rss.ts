@@ -109,7 +109,11 @@ export async function fetchFeed(feed: Feed): Promise<FeedArticle[]> {
     const publishedAt = new Date(item.isoDate ?? "");
     const title = decodeEntities(item.title ?? "").trim();
 
-    if (!/^https?:\/\//i.test(url) || !title || Number.isNaN(publishedAt.getTime())) {
+    if (
+      !/^https?:\/\//i.test(url) ||
+      !title ||
+      Number.isNaN(publishedAt.getTime())
+    ) {
       return [];
     }
 

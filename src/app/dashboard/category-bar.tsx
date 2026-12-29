@@ -83,7 +83,9 @@ export function CategoryBar({
         autoFocus
         value={name}
         readOnly={pending}
-        aria-label={editing === "rename" ? "카테고리 새 이름" : "새 카테고리 이름"}
+        aria-label={
+          editing === "rename" ? "카테고리 새 이름" : "새 카테고리 이름"
+        }
         aria-invalid={error !== null}
         placeholder="이름 입력 후 Enter"
         onChange={(event) => setName(event.target.value)}

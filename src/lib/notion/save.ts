@@ -14,7 +14,10 @@ function databaseId() {
   // NOTIOM_DATABASE_ID는 .env.local에 오타로 적힌 이름도 받아 주기 위한 것입니다.
   const id = process.env.NOTION_DATABASE_ID || process.env.NOTIOM_DATABASE_ID;
   if (!id) {
-    throw new NotionError("NOTION_DATABASE_ID 환경 변수가 없습니다.", "no_config");
+    throw new NotionError(
+      "NOTION_DATABASE_ID 환경 변수가 없습니다.",
+      "no_config",
+    );
   }
   return id;
 }

@@ -133,3 +133,8 @@ drizzle/           마이그레이션 SQL
 
 - 로컬의 `@notionhq/notion-mcp-server`는 Notion이 더 이상 적극적으로 관리하지 않아 중단될 수 있습니다.
 - 요구사항은 [PRD.md](PRD.md), 화면 규칙은 [ui.md](ui.md)에 정리되어 있습니다.
+
+## 사용한 플러그인
+
+- Frontend Design: UI 디자인 품질 향상
+- commit-commands: 깃 워크플로우 자동화

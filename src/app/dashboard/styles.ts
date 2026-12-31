@@ -1,7 +1,7 @@
 // ui.md의 공통 클래스
 export const containerClass = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
-export const gridClass = "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3";
+export const gridClass = "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3";
 
 const buttonClass =
   "inline-flex min-h-11 sm:min-h-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 sm:px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50";

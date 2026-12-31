@@ -41,7 +41,7 @@
 | 헤더 | `sticky top-0 z-10 border-b border-zinc-200 bg-white` |
 | 헤더 안쪽 | `flex h-16 items-center justify-between gap-2 sm:gap-4` |
 | 본문 (`main`) | `py-6 space-y-6` |
-| 카드 목록 | `grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3` |
+| 카드 목록 | `grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3` |
 
 ## 3. 색상
 
@@ -81,10 +81,10 @@ Pretendard는 PC에 설치되어 있을 때만 적용되고, 없으면 다음 �
 | 용도 | 클래스 |
 |---|---|
 | 앱 이름 | `whitespace-nowrap text-lg font-bold tracking-tight sm:text-xl` |
-| 카드 제목 | `text-lg font-semibold leading-snug break-keep` |
+| 카드 제목 | `text-[19px] leading-[1.45] font-bold tracking-tight break-keep` |
 | 요약 | `text-[15px] leading-7 text-zinc-700 break-keep` |
 | 버튼·카테고리 | `text-sm font-medium` |
-| 메타 정보 | `text-xs text-zinc-500` |
+| 메타 정보 | 출처 `text-xs font-semibold text-zinc-900`, 날짜 `text-xs text-zinc-500 tabular-nums` |
 
 한국어 문장에는 `break-keep`을 써서 단어 중간에서 줄이 바뀌지 않게 한다. 긴 영문 단어가 넘치지 않도록 `wrap-anywhere`를 함께 쓴다.
 
@@ -142,12 +142,13 @@ disabled:cursor-not-allowed disabled:opacity-50
 
 ```
 ┌────────────────────────────┐
-│ [모델·연구]                 │  카테고리 배지
+│ 대표 이미지                 │
+│ TechCrunch AI    2026.12.26 │  출처 · 발행일
 │ 한국어 제목                 │
 │ 요약 문장이 여기에          │
 │ 이어진다.                   │
 │                            │
-│ TechCrunch AI · 2026.12.26 │  출처 · 발행일
+│ [모델·연구]                 │  카테고리 배지
 │ ────────────────────────── │
 │ 원문 보기 ↗     [뉴스 저장] │
 └────────────────────────────┘
@@ -155,18 +156,21 @@ disabled:cursor-not-allowed disabled:opacity-50
 
 | 요소 | 클래스 |
 |---|---|
-| 카드 (`article`) | `flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs transition-shadow hover:shadow-md` |
-| 대표 이미지 (맨 위) | `aspect-video w-full bg-zinc-100` 안에 `object-cover`. 없으면 `이미지 없음` |
-| 이미지 아래 내용 | `flex flex-1 flex-col gap-3 p-5` |
-| 카테고리 배지 | `self-start rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700` |
-| 제목 (`h2`) | 4장의 카드 제목 |
+| 카드 (`article`) | `group relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs` |
+| 카드 hover | `-translate-y-0.5 border-zinc-400 shadow-md`, `duration-200`. 안에 포커스가 있으면 `border-zinc-400` |
+| 대표 이미지 (맨 위) | `aspect-video w-full overflow-hidden border-b border-zinc-100 bg-zinc-100` 안에 `object-cover`, 카드 hover 시 `scale-[1.03]`. 없으면 `이미지 없음` (`text-zinc-600`) |
+| 이미지 아래 내용 | `flex flex-1 flex-col p-5` |
+| 출처 · 발행일 | 4장의 메타 정보. 출처는 왼쪽, 날짜(`time`)는 오른쪽 |
+| 제목 (`h2`) | 4장의 카드 제목, `mt-2 mb-3`. 누르면 원문을 새 탭에서 연다. 링크 hover 시 `text-blue-700`과 밑줄 |
 | 요약 | 4장의 요약 + `line-clamp-5`. 5줄을 넘으면 `더 보기` / `접기` 버튼 |
-| 메타 | `mt-auto text-xs text-zinc-500` |
-| 하단 | `flex items-center justify-between border-t border-zinc-100 pt-3` |
+| 카드 아래 묶음 | `mt-auto pt-4` |
+| 카테고리 배지 | `mb-3 inline-block rounded-md bg-zinc-100 px-2 py-1 text-xs font-medium text-zinc-700` |
+| 하단 | `flex items-center justify-between gap-3 border-t border-zinc-200 pt-3` |
 | 원문 링크 | `inline-flex min-h-11 sm:min-h-0 items-center text-sm font-medium text-blue-700 hover:underline` |
 
 - 카드 오른쪽 위에 `✕` 삭제 버튼을 둔다. 누르면 확인 없이 DB에서 지우고 목록에서 없앤다. 실패하면 버튼 아래에 오류 문구를 보여준다.
 - 원문 링크는 새 탭에서 연다: `target="_blank" rel="noopener noreferrer"`
+- 동작 줄이기(`prefers-reduced-motion`)를 켠 PC에서는 카드 이동과 이미지 확대를 하지 않는다.
 - 발행일은 `2026.12.26` 형식으로 쓰고, 없으면 생략한다.
 - 카드는 최신 발행일 순으로 놓는다.
 

@@ -21,7 +21,7 @@ const FetchNewsContext = createContext<{
   run: () => void;
 } | null>(null);
 
-function useFetchNews() {
+export function useFetchNews() {
   const value = useContext(FetchNewsContext);
   if (!value) {
     throw new Error("FetchNewsProvider 안에서 사용해야 합니다.");

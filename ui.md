@@ -36,12 +36,16 @@
 
 | 영역 | Tailwind 클래스 |
 |---|---|
-| 페이지 배경 (`body`) | `min-h-screen bg-zinc-50 text-zinc-900 antialiased` |
+| 페이지 배경 (`body`) | `flex min-h-screen flex-col bg-zinc-50 text-zinc-900 antialiased` |
 | 콘텐츠 폭 (헤더 안쪽, 본문 공통) | `mx-auto w-full max-w-6xl px-4 sm:px-6` |
 | 헤더 | `sticky top-0 z-10 border-b border-zinc-200 bg-white` |
 | 헤더 안쪽 | `flex h-16 items-center justify-between gap-2 sm:gap-4` |
 | 본문 (`main`) | `py-6 space-y-6` |
 | 카드 목록 | `grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3` |
+| 푸터 | `mt-auto border-t border-zinc-200 bg-white` |
+| 푸터 문구 | 콘텐츠 폭 + `py-6 text-center text-xs text-zinc-500` |
+
+푸터는 모든 화면의 맨 아래에 두고, 내용이 짧아도 화면 아래에 붙인다. 문구는 `Copyright 2027 AI News Collector. Powered by Claude`이며, 한국어 문구 원칙의 예외로 영어를 쓴다.
 
 ## 3. 색상
 

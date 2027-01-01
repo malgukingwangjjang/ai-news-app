@@ -20,12 +20,7 @@ async function Dashboard() {
 
   // 데이터는 로그인을 확인한 뒤에만 읽습니다.
   if (!userId) {
-    return (
-      <SignInGate
-        redirectUrl="/dashboard"
-        className="min-h-[calc(100dvh-4rem)]"
-      />
-    );
+    return <SignInGate redirectUrl="/dashboard" className="flex-1" />;
   }
 
   const [articles, categories, articleCount] = await Promise.all([

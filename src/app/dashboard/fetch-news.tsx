@@ -54,7 +54,14 @@ export function FetchNewsButton() {
       onClick={run}
       className={`${primaryButtonClass} whitespace-nowrap`}
     >
-      {pending ? "가져오는 중…" : "뉴스 가져오기"}
+      {pending ? (
+        "가져오는 중…"
+      ) : (
+        <span>
+          {/* 좁은 화면에서는 헤더가 넘치지 않게 '가져오기'만 보여줍니다. */}
+          <span className="max-[399px]:hidden">뉴스 </span>가져오기
+        </span>
+      )}
     </button>
   );
 }
@@ -69,13 +76,16 @@ export function FetchNewsStatus() {
   return (
     <div className={`${containerClass} pt-6`}>
       {state.ok ? (
-        <p role="status" className="text-sm text-zinc-700 break-keep">
+        <p
+          role="status"
+          className="text-sm text-zinc-700 dark:text-slate-300 break-keep"
+        >
           {state.message}
         </p>
       ) : (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-red-50 p-4 text-sm text-red-700"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-red-50 dark:bg-red-950 p-4 text-sm text-red-700 dark:text-red-300"
         >
           <p>{state.message}</p>
           <button type="button" onClick={run} className={secondaryButtonClass}>

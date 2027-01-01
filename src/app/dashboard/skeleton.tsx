@@ -1,12 +1,12 @@
 import { containerClass, gridClass } from "./styles";
 
-const barClass = "rounded bg-zinc-200";
+const barClass = "rounded bg-zinc-200 dark:bg-navy-700";
 
 // 뉴스 카드 모양의 자리 표시자. 깜빡임(animate-pulse)은 감싸는 쪽에서 줍니다.
 export function CardSkeleton() {
   return (
-    <div className="h-full overflow-hidden rounded-xl border border-zinc-200 bg-white">
-      <div className="aspect-video bg-zinc-200" />
+    <div className="h-full overflow-hidden rounded-xl border border-zinc-200 dark:border-navy-700 bg-white dark:bg-navy-900">
+      <div className="aspect-video bg-zinc-200 dark:bg-navy-700" />
       <div className="flex flex-col gap-3 p-5">
         <div className="flex justify-between">
           <div className={`h-4 w-24 ${barClass}`} />
@@ -33,15 +33,15 @@ export function DashboardSkeleton() {
       </p>
       <div className="animate-pulse space-y-6" aria-hidden="true">
         {/* 뉴스 개수 배지 */}
-        <div className="h-5 w-24 rounded-full bg-zinc-200" />
+        <div className="h-5 w-24 rounded-full bg-zinc-200 dark:bg-navy-700" />
         {/* 검색창 */}
-        <div className="h-11 rounded-lg bg-zinc-200 sm:h-9" />
+        <div className="h-11 rounded-lg bg-zinc-200 dark:bg-navy-700 sm:h-9" />
         {/* 카테고리 바 */}
         <div className="flex flex-wrap gap-2">
           {["w-16", "w-24", "w-24", "w-24", "w-16"].map((width, i) => (
             <div
               key={i}
-              className={`h-11 rounded-full bg-zinc-200 sm:h-8 ${width}`}
+              className={`h-11 rounded-full bg-zinc-200 dark:bg-navy-700 sm:h-8 ${width}`}
             />
           ))}
         </div>

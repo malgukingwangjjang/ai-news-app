@@ -28,7 +28,7 @@ export function SignInGate({
       <SignInButton mode="modal" forceRedirectUrl={redirectUrl}>
         <button
           type="button"
-          className="cursor-pointer rounded border px-4 py-2"
+          className="cursor-pointer rounded border px-4 py-2 dark:border-navy-700 dark:hover:bg-navy-800"
         >
           로그인
         </button>

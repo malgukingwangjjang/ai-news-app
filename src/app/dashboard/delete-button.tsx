@@ -42,7 +42,7 @@ export function DeleteButton({
       {error && !pending && (
         <p
           role="alert"
-          className="rounded-lg bg-red-50 px-2 py-1 text-xs text-red-700 break-keep"
+          className="rounded-lg bg-red-50 dark:bg-red-950 px-2 py-1 text-xs text-red-700 dark:text-red-300 break-keep"
         >
           {error}
         </p>

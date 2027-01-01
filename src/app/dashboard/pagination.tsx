@@ -62,14 +62,17 @@ export function Pagination({
             onClick={() => onChange(item)}
             className={`${numberClass} ${
               item === page
-                ? "border-zinc-900 bg-zinc-900 text-white"
-                : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100"
+                ? "border-zinc-900 bg-zinc-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-navy-950"
+                : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-300 dark:hover:bg-navy-800"
             }`}
           >
             {item}
           </button>
         ) : (
-          <span key={item} className="px-1 text-sm text-zinc-500">
+          <span
+            key={item}
+            className="px-1 text-sm text-zinc-500 dark:text-slate-400"
+          >
             ...
           </span>
         ),

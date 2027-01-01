@@ -1,6 +1,19 @@
 @import "tailwindcss";
 
+/* 네이비 모드: <html data-theme="navy">일 때 dark: 클래스를 적용합니다. */
+@custom-variant dark (&:where([data-theme="navy"], [data-theme="navy"] *));
+
+/* 입력칸, 스크롤바 같은 브라우저 기본 UI도 어둡게 합니다. */
+:root[data-theme="navy"] {
+  color-scheme: dark;
+}
+
 @theme {
   --font-sans:
     "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+  --color-navy-950: #0a1128;
+  --color-navy-900: #121c3b;
+  --color-navy-800: #1b2850;
+  --color-navy-700: #2b3a67;
 }

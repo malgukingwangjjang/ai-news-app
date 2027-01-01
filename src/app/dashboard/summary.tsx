@@ -26,7 +26,7 @@ export function Summary({ text }: { text: string }) {
       <p
         ref={ref}
         id={id}
-        className={`text-[15px] leading-7 text-zinc-700 break-keep wrap-anywhere ${
+        className={`text-[15px] leading-7 text-zinc-700 dark:text-slate-300 break-keep wrap-anywhere ${
           expanded ? "" : "line-clamp-5"
         }`}
       >
@@ -38,7 +38,7 @@ export function Summary({ text }: { text: string }) {
           aria-expanded={expanded}
           aria-controls={id}
           onClick={() => setExpanded(!expanded)}
-          className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:min-h-0 sm:pt-1"
+          className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-blue-700 dark:text-blue-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:min-h-0 sm:pt-1"
         >
           {expanded ? "접기" : "더 보기"}
         </button>

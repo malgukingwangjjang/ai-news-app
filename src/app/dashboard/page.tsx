@@ -31,7 +31,7 @@ async function Dashboard() {
 
   return (
     <main className={`${containerClass} space-y-6 py-6`}>
-      <p className="w-fit rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-700">
+      <p className="w-fit rounded-full border border-zinc-200 dark:border-navy-700 bg-white dark:bg-navy-900 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:text-slate-300">
         총 {articleCount.toLocaleString("ko-KR")}개의 뉴스
       </p>
       <ArticleBoard articles={articles} categories={categories} />

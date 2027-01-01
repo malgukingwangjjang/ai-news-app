@@ -92,7 +92,7 @@ export function CategoryBar({
         onKeyDown={(event) => {
           if (event.key === "Escape") close();
         }}
-        className={`${chipClass} w-44 cursor-text border-zinc-400 bg-white text-zinc-900`}
+        className={`${chipClass} w-44 cursor-text border-zinc-400 bg-white text-zinc-900 dark:border-slate-500 dark:bg-navy-900 dark:text-slate-100`}
       />
     </form>
   );
@@ -110,8 +110,8 @@ export function CategoryBar({
               onClick={() => select(category.id)}
               className={`${chipClass} ${
                 isSelected
-                  ? "border-zinc-900 bg-zinc-900 text-white"
-                  : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100"
+                  ? "border-zinc-900 bg-zinc-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-navy-950"
+                  : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-300 dark:hover:bg-navy-800"
               }`}
             >
               {category.name}
@@ -124,7 +124,7 @@ export function CategoryBar({
           <button
             type="button"
             onClick={() => open("add")}
-            className={`${chipClass} border-dashed border-zinc-400 text-zinc-600 hover:border-zinc-900 hover:text-zinc-900`}
+            className={`${chipClass} border-dashed border-zinc-400 text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 dark:border-slate-500 dark:text-slate-400 dark:hover:border-slate-100 dark:hover:text-slate-100`}
           >
             + 카테고리 추가
           </button>
@@ -159,7 +159,7 @@ export function CategoryBar({
       )}
 
       {error && (
-        <p role="alert" className="text-xs text-red-700">
+        <p role="alert" className="text-xs text-red-700 dark:text-red-300">
           {error}
         </p>
       )}

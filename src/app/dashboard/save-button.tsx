@@ -48,7 +48,10 @@ export function SaveButton({
         {pending ? "저장 중…" : state.error ? "다시 시도" : "뉴스 저장"}
       </button>
       {state.error && !pending && (
-        <p role="alert" className="text-right text-xs text-red-700 break-keep">
+        <p
+          role="alert"
+          className="text-right text-xs text-red-700 dark:text-red-300 break-keep"
+        >
           {state.error}
         </p>
       )}

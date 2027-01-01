@@ -89,23 +89,28 @@ export function ArticleBoard({
       </p>
 
       {visible.length === 0 && !showSkeletons ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-zinc-300 bg-white px-4 py-16 text-center break-keep">
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-zinc-300 dark:border-navy-700 bg-white dark:bg-navy-900 px-4 py-16 text-center break-keep">
           {articles.length === 0 ? (
             <>
-              <p className="font-semibold text-zinc-900">
+              <p className="font-semibold text-zinc-900 dark:text-slate-100">
                 아직 뉴스가 없습니다.
               </p>
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-zinc-500 dark:text-slate-400">
                 &apos;뉴스 가져오기&apos;를 눌러 보세요.
               </p>
             </>
           ) : query ? (
-            <p role="status" className="text-zinc-500 wrap-anywhere">
+            <p
+              role="status"
+              className="text-zinc-500 dark:text-slate-400 wrap-anywhere"
+            >
               &apos;{query}&apos; 검색 결과가 없습니다.
             </p>
           ) : (
             <>
-              <p className="text-zinc-500">이 카테고리에는 뉴스가 없습니다.</p>
+              <p className="text-zinc-500 dark:text-slate-400">
+                이 카테고리에는 뉴스가 없습니다.
+              </p>
               <button
                 type="button"
                 onClick={() => selectCategory(null)}
